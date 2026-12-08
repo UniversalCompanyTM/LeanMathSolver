@@ -51,11 +51,9 @@ example (x : ℝ) (hx : x ≠ 0) : x / x = 1 := by
 example (x y : ℝ) (hx : x ≠ 0) (hy : y ≠ 0) :
     x / y + y / x = (x^2 + y^2) / (x*y) := by
   field_simp
-  ring
 
 example (x : ℝ) (hx : x ≠ 0) : (x + 1) / x = 1 + 1 / x := by
   field_simp
-  ring
 
 /-! ## Inequalities -/
 
@@ -105,15 +103,15 @@ example (a b : ℤ) : (a + b)^2 = a^2 + 2*a*b + b^2 := by
 example (n m : ℕ) : n + m = m + n := by
   omega
 
-example (n : ℕ) : ∑ i in Finset.range n, (1 : ℕ) = n := by
+example (n : ℕ) : ∑ i ∈ Finset.range n, (1 : ℕ) = n := by
   simp
 
-example (n : ℕ) : ∑ i in Finset.range n, (i + i) = ∑ i in Finset.range n, 2*i := by
+example (n : ℕ) : ∑ i ∈ Finset.range n, (i + i) = ∑ i ∈ Finset.range n, 2*i := by
   apply Finset.sum_congr rfl
   intro i hi
   omega
 
-example (n : ℕ) : ∏ i in Finset.range n, (1 : ℕ) = 1 := by
+example (n : ℕ) : ∏ i ∈ Finset.range n, (1 : ℕ) = 1 := by
   simp
 
 /-! ## Logic and rewriting -/
