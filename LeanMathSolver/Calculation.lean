@@ -1,4 +1,4 @@
-import Mathlib
+import LeanMathSolver.MathSimpAttr
 
 namespace LeanMathSolver
 
@@ -9,9 +9,6 @@ namespace LeanMathSolver
 general, and free of hidden side conditions. The initial lemmas package common
 expansions that are useful in human and machine-generated calculations.
 -/
-
-/-- Curated rewrites for `simp [mathSimp]`, `simp_all [mathSimp]`, and `solve_math`. -/
-register_simp_attr mathSimp
 
 @[mathSimp] theorem math_sq_add {R : Type*} [CommRing R] (a b : R) :
     (a + b)^2 = a^2 + 2*a*b + b^2 := by
