@@ -28,7 +28,7 @@ def SolvedProblem.statement {P : Prop} (_s : SolvedProblem P) : Prop := P
 def SolvedProblem.explain {P : Prop} (s : SolvedProblem P) : String := s.explanation
 
 /-- Recover the checked proof. -/
-def SolvedProblem.checked {P : Prop} (s : SolvedProblem P) : P := s.proof
+theorem SolvedProblem.checked {P : Prop} (s : SolvedProblem P) : P := s.proof
 
 /-- An informal problem sketch for planning. This is not evidence. -/
 structure ProblemSketch where

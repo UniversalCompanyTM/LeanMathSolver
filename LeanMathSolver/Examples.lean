@@ -63,7 +63,7 @@ example (x y : ℝ) : x^2 + y^2 ≥ 2*x*y := by
 example (x y : ℝ) : x^2 + y^2 ≥ -2*x*y := by
   nlinarith [sq_nonneg (x + y)]
 
-example (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) : 2*x*y ≤ x^2 + y^2 := by
+example (x y : ℝ) (_hx : 0 ≤ x) (_hy : 0 ≤ y) : 2*x*y ≤ x^2 + y^2 := by
   nlinarith [sq_nonneg (x - y)]
 
 example (a b c : ℝ) :
@@ -103,26 +103,26 @@ example (a b : ℤ) : (a + b)^2 = a^2 + 2*a*b + b^2 := by
 example (n m : ℕ) : n + m = m + n := by
   omega
 
-example (n : ℕ) : ∑ i ∈ Finset.range n, (1 : ℕ) = n := by
+example (n : ℕ) : ∑ _i ∈ Finset.range n, (1 : ℕ) = n := by
   simp
 
 example (n : ℕ) : ∑ i ∈ Finset.range n, (i + i) = ∑ i ∈ Finset.range n, 2*i := by
   apply Finset.sum_congr rfl
-  intro i hi
+  intro i _hi
   omega
 
-example (n : ℕ) : ∏ i ∈ Finset.range n, (1 : ℕ) = 1 := by
+example (n : ℕ) : ∏ _i ∈ Finset.range n, (1 : ℕ) = 1 := by
   simp
 
 /-! ## Logic and rewriting -/
 
-example (P Q : Prop) (hp : P) (hpq : P → Q) : Q := by
+example (P Q : Prop) (_hp : P) (_hpq : P → Q) : Q := by
   solve_math
 
-example (P Q : Prop) (hp : P) (hq : Q) : P ∧ Q := by
+example (P Q : Prop) (_hp : P) (_hq : Q) : P ∧ Q := by
   solve_math
 
-example (P Q : Prop) (h : P ∨ Q) (hp : P → Q) (hq : Q) : Q := by
+example (P Q : Prop) (_h : P ∨ Q) (_hp : P → Q) (_hq : Q) : Q := by
   solve_math
 
 example (a b c : ℝ) (h₁ : a = b) (h₂ : b = c) : a = c := by
@@ -135,10 +135,10 @@ example (a b : ℝ) (h : a = b) : a + a = b + b := by
 
 /-! ## Calculus -/
 
-example (x : ℝ) : Continuous (fun x : ℝ => x^2 + 3*x + 1) := by
+example : Continuous (fun x : ℝ => x^2 + 3*x + 1) := by
   fun_prop
 
-example (x : ℝ) : Differentiable ℝ (fun x : ℝ => x^2 + 3*x + 1) := by
+example : Differentiable ℝ (fun x : ℝ => x^2 + 3*x + 1) := by
   fun_prop
 
 example (f g : ℝ → ℝ) (x : ℝ)
