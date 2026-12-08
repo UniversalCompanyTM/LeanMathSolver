@@ -28,10 +28,10 @@ If `solve_math` fails, capture the current goal:
 ```lean
 example ... := by
   trace_state
-  sorry  -- temporary local debugging only; remove before finalizing
+  -- Lean prints the remaining goal; replace this comment with checked tactics.
 ```
 
-(For final output, replace `sorry` with a real proof.) Try:
+(For final output, replace the comment with a real proof.) Try:
 
 ```lean
 simp_all [mathSimp]
